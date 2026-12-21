@@ -1,0 +1,290 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    background-color: #ffffff;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: #000;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.calc-window {
+    background-color: #f0f0f0;
+    border: 1px solid #999;
+    padding: 15px;
+    max-width: 980px;
+    margin: 10px auto;
+}
+
+.alarm-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff3cd;
+    border: 2px solid #d39e00;
+    color: #533f03;
+    padding: 10px 15px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.win-btn {
+    padding: 4px 18px;
+    border: 1px solid #7a7a7a;
+    background-color: #e1e1e1;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.win-btn:hover {
+    background-color: #e5f1fb;
+    border-color: #0078d7;
+}
+
+.top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    gap: 15px;
+}
+
+.section-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.underline {
+    text-decoration: underline;
+}
+
+.live-clock {
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.clock-format-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.toggles-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-self: flex-end;
+    padding-bottom: 4px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.start-time-wrapper {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.time-picker {
+    font-size: 1.35rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border: 1px solid #7a7a7a;
+    background: #fff;
+    display: block;
+    margin-top: 2px;
+}
+
+.adjust-toggle-btn {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    align-self: flex-end;
+}
+
+.adjust-toggle-btn.active-adjust {
+    background-color: #ffe0b2;
+    border-color: #e65100;
+    color: #7c2d00;
+}
+
+.late-meal-panel {
+    background-color: #e8e8e8;
+    border: 1px solid #b0b0b0;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+}
+
+.late-meal-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.late-meal-input {
+    padding: 4px 8px;
+    border: 1px solid #7a7a7a;
+    background: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.num-input {
+    width: 70px;
+}
+
+.preset-btns {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.small-btn {
+    padding: 3px 8px;
+    font-size: 0.85rem;
+}
+
+.late-meal-summary {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #9c4200;
+}
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 768px) {
+    .schedule-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    border: 1px solid #dcdcdc;
+    background-color: #f3f3f3;
+    padding: 12px 15px;
+    min-height: 185px;
+    display: flex;
+    flex-direction: column;
+}
+
+.card h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.sub-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.time-range {
+    margin-top: 32px;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.waive-block {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.waive-label {
+    color: #0000ff;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.waive-time {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-left: 42px;
+    margin-top: 2px;
+}
+
+.driver-text {
+    color: #9c4200;
+}
+
+.passenger-text {
+    color: #0b6623;
+}
+
+.group-header {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.travel-time {
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.card.status-green {
+    background-color: #90ee90;
+    border-color: #2e8b57;
+}
+
+.card.status-yellow {
+    background-color: #fff380;
+    border-color: #d4b106;
+}
+
+.card.status-red {
+    background-color: #f08080;
+    border-color: #b22222;
+}
+
+.card.status-driver {
+    background-color: #ffe0b2;
+    border-color: #e65100;
+}
+
+.card.status-passenger {
+    background-color: #b2ebf2;
+    border-color: #00838f;
+}
+
+.card.status-driver-missed {
+    background-color: #ffccbc;
+    border-color: #d84315;
+}
+
+.window-status {
+    margin-top: auto;
+    padding-top: 12px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: #111;
+}
+
+.window-status.text-green {
+    color: #064e18;
+}
+
+.window-status.text-yellow {
+    color: #664d03;
+}
+
+.window-status.text-red {
+    color: #6e0b0b;
+}
