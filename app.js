@@ -112,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (extraMinutes > 0) {
             const mealLabel = lateMealWhich.value === "meal1" ? "First Meal" : "Second Meal";
-            lateMealSummary.textContent = `Pushing windows after ${mealLabel} back by +${extraMinutes} min.`;
+            lateMealSummary.textContent = `Pushing time windows forward after late ${mealLabel} by +${extraMinutes} min.`;
             lateMealSummary.classList.remove("hidden");
             btnToggleLateMeal.classList.add("active-adjust");
             btnToggleLateMeal.textContent = `Late Meal (+${extraMinutes}m)`;
@@ -123,20 +123,20 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const standardDefinitions = [
-            { order: 1, label: "First Break", category: "Break", cardId: "cardBreak1", statusId: "statusBreak1", stdWindowId: "break1Window", drvWindowId: "break1Driver", pasWindowId: "break1Passenger", startMin: 120, endMin: 145 },
+            { order: 1, label: "First Break", category: "Break", cardId: "cardBreak1", statusId: "statusBreak1", stdWindowId: "break1Window", drvWindowId: "break1Driver", pasWindowId: "break1Passenger", startMin: 120, endMin: 144 },
             { order: 2, label: "First Meal", category: "Meal", cardId: "cardMeal1", statusId: "statusMeal1", stdWindowId: "meal1Window", drvWindowId: "meal1Driver", pasWindowId: "meal1Passenger", stdWaiveId: "meal1Waive", startMin: 240, endMin: 294, stdWaiveMin: 354 },
-            { order: 3, label: "Second Break", category: "Break", cardId: "cardBreak2", statusId: "statusBreak2", stdWindowId: "break2Window", drvWindowId: "break2Driver", pasWindowId: "break2Passenger", startMin: 360, endMin: 385 },
+            { order: 3, label: "Second Break", category: "Break", cardId: "cardBreak2", statusId: "statusBreak2", stdWindowId: "break2Window", drvWindowId: "break2Driver", pasWindowId: "break2Passenger", startMin: 360, endMin: 384 },
             { order: 4, label: "Second Meal", category: "Meal", cardId: "cardMeal2", statusId: "statusMeal2", stdWindowId: "meal2Window", drvWindowId: "meal2Driver", pasWindowId: "meal2Passenger", stdWaiveId: "meal2Waive", startMin: 480, endMin: 534, stdWaiveMin: 594 },
-            { order: 5, label: "Third Break", category: "Break", cardId: "cardBreak3", statusId: "statusBreak3", stdWindowId: "break3Window", drvWindowId: "break3Driver", pasWindowId: "break3Passenger", startMin: 600, endMin: 625 },
+            { order: 5, label: "Third Break", category: "Break", cardId: "cardBreak3", statusId: "statusBreak3", stdWindowId: "break3Window", drvWindowId: "break3Driver", pasWindowId: "break3Passenger", startMin: 600, endMin: 624 },
             { order: 6, label: "Third Meal", category: "Meal", cardId: "cardMeal3", statusId: "statusMeal3", stdWindowId: "meal3Window", drvWindowId: "meal3Driver", pasWindowId: "meal3Passenger", stdWaiveId: "meal3Waive", startMin: 720, endMin: 774, stdWaiveMin: 834 }
         ];
 
         const legacyDefinitions = [
-            { order: 1, label: "First Break", category: "Break", cardId: "cardBreak1", statusId: "statusBreak1", stdWindowId: "break1Window", drvWindowId: "break1Driver", pasWindowId: "break1Passenger", startMin: 120, endMin: 145 },
+            { order: 1, label: "First Break", category: "Break", cardId: "cardBreak1", statusId: "statusBreak1", stdWindowId: "break1Window", drvWindowId: "break1Driver", pasWindowId: "break1Passenger", startMin: 120, endMin: 144 },
             { order: 2, label: "First Meal", category: "Meal", cardId: "cardMeal1", statusId: "statusMeal1", stdWindowId: "meal1Window", drvWindowId: "meal1Driver", pasWindowId: "meal1Passenger", stdWaiveId: "meal1Waive", startMin: 240, endMin: 294, stdWaiveMin: 354 },
-            { order: 3, label: "Second Break", category: "Break", cardId: "cardBreak2", statusId: "statusBreak2", stdWindowId: "break2Window", drvWindowId: "break2Driver", pasWindowId: "break2Passenger", startMin: 390, endMin: 415 },
+            { order: 3, label: "Second Break", category: "Break", cardId: "cardBreak2", statusId: "statusBreak2", stdWindowId: "break2Window", drvWindowId: "break2Driver", pasWindowId: "break2Passenger", startMin: 390, endMin: 414 },
             { order: 4, label: "Second Meal", category: "Meal", cardId: "cardMeal2", statusId: "statusMeal2", stdWindowId: "meal2Window", drvWindowId: "meal2Driver", pasWindowId: "meal2Passenger", stdWaiveId: "meal2Waive", startMin: 510, endMin: 564, stdWaiveMin: 624 },
-            { order: 5, label: "Third Break", category: "Break", cardId: "cardBreak3", statusId: "statusBreak3", stdWindowId: "break3Window", drvWindowId: "break3Driver", pasWindowId: "break3Passenger", startMin: 660, endMin: 685 },
+            { order: 5, label: "Third Break", category: "Break", cardId: "cardBreak3", statusId: "statusBreak3", stdWindowId: "break3Window", drvWindowId: "break3Driver", pasWindowId: "break3Passenger", startMin: 660, endMin: 684 },
             { order: 6, label: "Third Meal", category: "Meal", cardId: "cardMeal3", statusId: "statusMeal3", stdWindowId: "meal3Window", drvWindowId: "meal3Driver", pasWindowId: "meal3Passenger", stdWaiveId: "meal3Waive", startMin: 780, endMin: 834, stdWaiveMin: 894 }
         ];
 
@@ -237,7 +237,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     textClass = "text-yellow";
                 } else if (nowMs >= startMs) {
                     cardEl.classList.add("status-green");
-                    statusText = `Give ${win.category} Now`;
+                    statusText = `${win.category} Window Open`;
                     textClass = "text-green";
                 }
             } else {
@@ -251,15 +251,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 if (nowMs >= pEnd) {
                     cardEl.classList.add("status-red");
-                    statusText = `Passengers: ${win.category} Window Missed`;
+                    statusText = `Passenger ${win.category} Window Missed`;
                     textClass = "text-red";
                 } else if (nowMs >= pWarn) {
                     cardEl.classList.add("status-yellow");
-                    statusText = `Passengers: ${win.category} Window Closing`;
+                    statusText = `Passenger ${win.category} Window Closing`;
                     textClass = "text-yellow";
                 } else if (nowMs >= pStart) {
                     cardEl.classList.add("status-passenger");
-                    statusText = `Passengers: Give ${win.category} Now`;
+                    statusText = `Passenger ${win.category} Window Open`;
                     textClass = "text-green";
                 } else if (nowMs >= dEnd) {
                     cardEl.classList.add("status-driver-missed");
@@ -271,7 +271,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     textClass = "text-yellow";
                 } else if (nowMs >= dStart) {
                     cardEl.classList.add("status-driver");
-                    statusText = `Driver: Give ${win.category} Now`;
+                    statusText = `Driver ${win.category} Window Open`;
                     textClass = "text-green";
                 }
             }
