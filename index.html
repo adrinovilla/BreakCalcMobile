@@ -39,16 +39,17 @@
         <!-- Collapsible Late Meal Adjustment Panel -->
         <div id="lateMealPanel" class="late-meal-panel hidden">
             <div class="late-meal-controls">
-                <label for="lateMealWhich" class="section-label">Meal Taken:</label>
+                <label for="lateMealWhich" class="section-label">Add Time:</label>
                 <select id="lateMealWhich" class="late-meal-input">
                     <option value="meal1">After First Meal</option>
                     <option value="meal2">After Second Meal</option>
                 </select>
 
-                <label for="lateMealMinutes" class="section-label">Extra Minutes (over 30m):</label>
+                <label for="lateMealMinutes" class="section-label">Time to add (past 30m):</label>
                 <input type="number" id="lateMealMinutes" class="late-meal-input num-input" min="0" max="180" value="0" />
 
                 <div class="preset-btns">
+                    <button type="button" class="win-btn small-btn" data-add-min="1">+1m</button>
                     <button type="button" class="win-btn small-btn" data-add-min="5">+5m</button>
                     <button type="button" class="win-btn small-btn" data-add-min="10">+10m</button>
                     <button type="button" class="win-btn small-btn" data-add-min="15">+15m</button>
